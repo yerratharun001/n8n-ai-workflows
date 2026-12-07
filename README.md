@@ -18,37 +18,37 @@ Generates structured, high-retention 60-second YouTube Shorts scripts from a nic
 
 ### Pipeline Architecture
 
-1. **Manual Trigger (`When clicking 'Test workflow'`)** – Starts an on-demand script generation run[cite: 4].
-2. **Set Niche & Topic** – Defines the target `niche` and `topic` variables[cite: 2].
-3. **Generate Script (LLM)** – Sends a structured JSON-mode request to Google Gemini's OpenAI-compatible endpoint (`gemini-3.5-flash-lite`) to generate a `title`, `hook`, `body`, `twist`, and `cta`[cite: 2].
-4. **Parse Script JSON** – Extracts and cleans the structured JSON fields from the model response[cite: 2, 4].
-5. **Append row in sheet (Google Sheets)** – Logs the parsed script into Google Sheets with `status` set to `Draft`[cite: 11, 12].
+1. **Manual Trigger (`When clicking 'Test workflow'`)** – Starts an on-demand script generation run.
+2. **Set Niche & Topic** – Defines the target `niche` and `topic` variables.
+3. **Generate Script (LLM)** – Sends a structured JSON-mode request to Google Gemini's OpenAI-compatible endpoint (`gemini-3.5-flash-lite`) to generate a `title`, `hook`, `body`, `twist`, and `cta`.
+4. **Parse Script JSON** – Extracts and cleans the structured JSON fields from the model response.
+5. **Append row in sheet (Google Sheets)** – Logs the parsed script into Google Sheets with `status` set to `Draft`.
 
 ---
 
 ## Quick Setup Guide
 
 1. **Import the Workflow**
-   - Download [`workflows/youtube-shorts-automation.json`](workflows/youtube-shorts-automation.json)[cite: 21].
-   - In n8n, open a new workflow, click the **`...`** menu in the top bar, and select **Import JSON**[cite: 17].
+   - Download [`workflows/youtube-shorts-automation.json`](workflows/youtube-shorts-automation.json).
+   - In n8n, open a new workflow, click the **`...`** menu in the top bar, and select **Import JSON**.
 
 2. **Configure Google Gemini API**
-   - Get a free API key from [Google AI Studio](https://aistudio.google.com/)[cite: 1].
-   - Open the **Generate Script (LLM)** node, go to **Headers → Authorization**, and replace `YOUR_GEMINI_API_KEY` with your key (keep `Bearer ` in front)[cite: 25].
+   - Get a free API key from [Google AI Studio](https://aistudio.google.com/).
+   - Open the **Generate Script (LLM)** node, go to **Headers → Authorization**, and replace `YOUR_GEMINI_API_KEY` with your key (keep `Bearer ` in front).
 
 3. **Set Up Google Sheets**
    - Create a Google Sheet named **`Youtube Shorts Scripts`** with Row 1 column headers:
-     `title` | `hook` | `body` | `twist` | `cta` | `status`[cite: 9]
-   - Open the **Append row in sheet** node, connect your Google account via OAuth, and select **`Youtube Shorts Scripts`** → **`Sheet1`**[cite: 11].
+     `title` | `hook` | `body` | `twist` | `cta` | `status`
+   - Open the **Append row in sheet** node, connect your Google account via OAuth, and select **`Youtube Shorts Scripts`** → **`Sheet1`**.
 
 4. **Run & Verify**
-   - Click **Execute** in n8n[cite: 15]. Your generated script will appear in Row 2 of your spreadsheet marked as `Draft`[cite: 12].
+   - Click **Execute** in n8n. Your generated script will appear in Row 2 of your spreadsheet marked as `Draft`.
 
 ---
 
 ## Roadmap
 
-- [x] Structured script generation via Google Gemini API (`gemini-3.5-flash-lite`)[cite: 2]
-- [x] Automated script logging and status tracking in Google Sheets[cite: 12]
+- [x] Structured script generation via Google Gemini API (`gemini-3.5-flash-lite`)
+- [x] Automated script logging and status tracking in Google Sheets
 - [ ] Scheduled trigger with automated daily topic ideation
 - [ ] Text-to-speech voiceover generation node
