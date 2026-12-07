@@ -1,0 +1,92 @@
+{
+  "name": "YouTube Shorts AI Script Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "niche-field",
+              "name": "niche",
+              "value": "Workplace Drama",
+              "type": "string"
+            },
+            {
+              "id": "topic-field",
+              "name": "topic",
+              "value": "A manager takes credit for a junior employee's idea during a live client pitch",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "set-topic-2",
+      "name": "Set Niche & Topic",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_OPENAI_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Write a 45-second YouTube Shorts script in JSON format with keys: hook, body, twist, cta, and title.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Niche: {{ $json.niche }}. Topic: {{ $json.topic }}\"\n    }\n  ]\n}"
+      },
+      "id": "generate-script-3",
+      "name": "Generate Script (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.choices[0].message.content;\nreturn [{ json: JSON.parse(raw) }];"
+      },
+      "id": "parse-json-4",
+      "name": "Parse Script JSON",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [{ "node": "Set Niche & Topic", "type": "main", "index": 0 }]
+      ]
+    },
+    "Set Niche & Topic": {
+      "main": [
+        [{ "node": "Generate Script (LLM)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generate Script (LLM)": {
+      "main": [
+        [{ "node": "Parse Script JSON", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
