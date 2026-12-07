@@ -5,7 +5,7 @@ A collection of ready-to-import **n8n** automation workflows powered by AI for c
 ## Workflows Included
 | Workflow | Description | Status |
 | :--- | :--- | :--- |
-| YouTube Shorts Automation | Multi-niche script generation and publishing pipeline | Coming soon |
+| [YouTube Shorts Automation](./workflows/youtube-shorts-automation.json) | Multi-niche script generation and publishing pipeline | Ready |
 
 ## How to Use
 1. Download the `.json` file for the workflow you want.
