@@ -3,11 +3,14 @@
   "nodes": [
     {
       "parameters": {},
-      "id": "manual-trigger-1",
+      "id": "9c05c73e-f03c-4878-b35f-2f540cb67f32",
       "name": "When clicking 'Test workflow'",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [240, 300]
+      "position": [
+        -256,
+        16
+      ]
     },
     {
       "parameters": {
@@ -26,67 +29,221 @@
               "type": "string"
             }
           ]
-        }
+        },
+        "options": {}
       },
-      "id": "set-topic-2",
+      "id": "aaeecfd1-2223-408f-9d68-de0a74c234c8",
       "name": "Set Niche & Topic",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [460, 300]
+      "position": [
+        -32,
+        16
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.openai.com/v1/chat/completions",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer YOUR_OPENAI_API_KEY"
+              "value": "Bearer YOUR_GEMINI_API_KEY"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Write a 45-second YouTube Shorts script in JSON format with keys: hook, body, twist, cta, and title.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Niche: {{ $json.niche }}. Topic: {{ $json.topic }}\"\n    }\n  ]\n}"
+        "jsonBody": "={\n  \"model\": \"gemini-3.5-flash-lite\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Write a 45-second YouTube Shorts script in JSON format with keys: hook, body, twist, cta, and title.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Niche: {{ $json.niche }}. Topic: {{ $json.topic }}\"\n    }\n  ]\n}",
+        "options": {}
       },
-      "id": "generate-script-3",
+      "id": "4c5b2225-49a2-4cd7-81fd-64794fe6a6d3",
       "name": "Generate Script (LLM)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [700, 300]
+      "position": [
+        208,
+        16
+      ]
     },
     {
       "parameters": {
         "jsCode": "const raw = $input.first().json.choices[0].message.content;\nreturn [{ json: JSON.parse(raw) }];"
       },
-      "id": "parse-json-4",
+      "id": "38fc2ad7-99e9-4fe1-8fd1-dca709c19635",
       "name": "Parse Script JSON",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [940, 300]
+      "position": [
+        448,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1WHYcQiRZZ6z0MCNBHztcvIEB1SuQq4f2v4HeKSq_Q-U",
+          "mode": "list",
+          "cachedResultName": "Youtube Shorts Scripts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WHYcQiRZZ6z0MCNBHztcvIEB1SuQq4f2v4HeKSq_Q-U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WHYcQiRZZ6z0MCNBHztcvIEB1SuQq4f2v4HeKSq_Q-U/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $json.title }}",
+            "hook": "={{ $json.hook }}",
+            "body": "={{ $json.body }}",
+            "twist": "={{ $json.twist }}",
+            "cta": "={{ $json.cta }}",
+            "status": "Draft"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hook",
+              "displayName": "hook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "twist",
+              "displayName": "twist",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cta",
+              "displayName": "cta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        16
+      ],
+      "id": "21be674c-8f90-485d-86a2-da30b7219b83",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hKRZw2an3f5XYPvQ",
+          "name": "Google Sheets account"
+        }
+      }
     }
   ],
+  "pinData": {},
   "connections": {
     "When clicking 'Test workflow'": {
       "main": [
-        [{ "node": "Set Niche & Topic", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Set Niche & Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Set Niche & Topic": {
       "main": [
-        [{ "node": "Generate Script (LLM)", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Generate Script (LLM)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Generate Script (LLM)": {
       "main": [
-        [{ "node": "Parse Script JSON", "type": "main", "index": 0 }]
+        [
+          {
+            "node": "Parse Script JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Script JSON": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
-  }
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5c0e4539-7ef4-48ea-bf85-3fb2cdc7fc55",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f75955c67c06a5644e8dc2802c1fe9ef3e027eabcca145e83df853d15fb56f2d"
+  },
+  "nodeGroups": [],
+  "id": "iZLRSu5n5AksMTmf",
+  "tags": []
 }
